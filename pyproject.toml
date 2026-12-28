@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "millibyte"
+version = "0.1.0"
+description = "Find Kubernetes and Compose memory quantities that silently mean something else, such as 512m in Kubernetes (0.512 bytes)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Rashed Hasan" }]
+
+[project.scripts]
+millibyte = "millibyte.cli:main"
+
+[tool.setuptools]
+packages = ["millibyte"]

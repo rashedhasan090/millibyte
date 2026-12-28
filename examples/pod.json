@@ -1,0 +1,15 @@
+{
+  "apiVersion": "v1",
+  "kind": "Pod",
+  "metadata": {"name": "job"},
+  "spec": {
+    "containers": [
+      {
+        "name": "worker",
+        "resources": {
+          "limits": {"memory": "1m"}
+        }
+      }
+    ]
+  }
+}

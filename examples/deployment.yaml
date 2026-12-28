@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+spec:
+  replicas: 2
+  template:
+    spec:
+      initContainers:
+        - name: migrate
+          image: api:1.4
+          resources:
+            limits:
+              memory: 256m        # meant 256Mi
+      containers:
+        - name: api
+          image: api:1.4
+          resources:
+            requests:
+              cpu: 250            # meant 250m
+              memory: 128Mi
+            limits:
+              cpu: "1"
+              memory: "512m"      # meant 512Mi, and now below the request
+        - name: sidecar
+          image: proxy:2
+          resources: {limits: {memory: 64Mi, ephemeral-storage: 1Gi}}
